@@ -65,6 +65,15 @@ import { UserDashboardView } from './components/UserDashboardView';
 import { PrayerQiblaView } from './components/PrayerQiblaView';
 import { StandardsAndInfoView } from './components/StandardsAndInfoView';
 import { ChatWidget } from './components/ChatWidget';
+import { AuthModal } from './components/AuthModal';
+import {
+  Account,
+  fetchMe,
+  listFavourites,
+  addFavourite,
+  removeFavourite,
+  logoutAccount,
+} from './account';
 
 type ActiveRoute =
   | 'home'
@@ -73,6 +82,7 @@ type ActiveRoute =
   | 'detail'
   | 'submit'
   | 'dashboard'
+  | 'saved'
   | 'admin'
   | 'prayer-times'
   | 'standards'
@@ -97,6 +107,45 @@ export default function App() {
     'item-samarkand-observatory',
     'item-olive-courtyard-kids',
   ]);
+
+  // Free account + server favourites. accountConfigured=false until the
+  // server env vars exist — then account UI stays hidden and bookmarks
+  // behave exactly as before (in-memory).
+  const [accountConfigured, setAccountConfigured] = useState(false);
+  const [account, setAccount] = useState<Account | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { configured, account: me } = await fetchMe();
+      if (cancelled || !configured) return;
+      setAccountConfigured(true);
+      setAccount(me);
+      if (me) {
+        const favourites = await listFavourites();
+        if (!cancelled) setBookmarkedIds(favourites.map((f) => f.itemId));
+      } else {
+        setBookmarkedIds([]);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleSignedIn = async (signedIn: Account) => {
+    setAccount(signedIn);
+    const favourites = await listFavourites();
+    setBookmarkedIds(favourites.map((f) => f.itemId));
+  };
+
+  const handleSignOut = async () => {
+    await logoutAccount();
+    setAccount(null);
+    setBookmarkedIds([]);
+    if (route === 'saved') setRoute('home');
+  };
 
   // Browse & Filter State
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -175,9 +224,23 @@ export default function App() {
   };
 
   const handleToggleBookmark = (id: string) => {
+    if (accountConfigured && !account) {
+      // Guest: saving needs a free account.
+      setAuthModalOpen(true);
+      return;
+    }
+    const isSaved = bookmarkedIds.includes(id);
     setBookmarkedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      isSaved ? prev.filter((item) => item !== id) : [...prev, id]
     );
+    if (accountConfigured && account) {
+      if (isSaved) {
+        void removeFavourite(id);
+      } else {
+        const item = items.find((i) => i.id === id);
+        if (item) void addFavourite(item);
+      }
+    }
   };
 
   const handleHeroSearchSubmit = (e: React.FormEvent) => {
@@ -495,6 +558,37 @@ export default function App() {
 
         {/* Zone 3: 1 primary action */}
         <div className="flex items-center gap-3 shrink-0">
+          {accountConfigured &&
+            (account ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setRoute('saved')}
+                  className={`px-3 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+                    route === 'saved'
+                      ? 'text-white bg-[#0F5132] border-[#0F5132]'
+                      : 'text-[#0F5132] border-[#0F5132]/40 hover:bg-[#0F5132]/5'
+                  }`}
+                >
+                  আমার সেভ করা ({bookmarkedIds.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="px-2 py-2 text-xs font-medium text-stone-600 hover:text-stone-900 whitespace-nowrap shrink-0"
+                >
+                  লগআউট
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAuthModalOpen(true)}
+                className="px-3 py-2 text-xs font-semibold text-[#0F5132] rounded-lg border border-[#0F5132]/40 hover:bg-[#0F5132]/5 transition-colors whitespace-nowrap shrink-0"
+              >
+                লগিন / ফ্রি account
+              </button>
+            ))}
           <button
             type="button"
             onClick={() => setRoute('submit')}
@@ -1242,6 +1336,37 @@ export default function App() {
           />
         )}
 
+        {/* আমার সেভ করা — server favourites */}
+        {route === 'saved' && (
+          <section className="max-w-7xl mx-auto px-4 sm:px-8 py-10">
+            <h1 className="text-2xl font-bold text-[#0F5132]">আমার সেভ করা</h1>
+            <p className="mt-1 text-sm text-stone-600">
+              {account
+                ? `${account.name} — আপনার সেভ করা কন্টেন্ট যেকোনো ডিভাইস থেকে পাবেন।`
+                : 'সেভ করা কন্টেন্ট দেখতে লগিন করুন।'}
+            </p>
+            {items.filter((i) => bookmarkedIds.includes(i.id)).length === 0 ? (
+              <p className="mt-8 text-stone-600">
+                এখনো কিছু সেভ করা হয়নি। পছন্দের কন্টেন্টে সেভ বাটনে ক্লিক করুন।
+              </p>
+            ) : (
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {items
+                  .filter((i) => bookmarkedIds.includes(i.id))
+                  .map((item) => (
+                    <ContentCard
+                      key={item.id}
+                      item={item}
+                      isBookmarked={true}
+                      onToggleBookmark={handleToggleBookmark}
+                      onSelect={handleOpenDetail}
+                    />
+                  ))}
+              </div>
+            )}
+          </section>
+        )}
+
         {/* User Profile & Dashboard (/dashboard) */}
         {route === 'dashboard' && (
           <UserDashboardView
@@ -1463,6 +1588,9 @@ export default function App() {
         </button>
       </nav>
       </div>
+      {authModalOpen && (
+        <AuthModal onClose={() => setAuthModalOpen(false)} onSignedIn={handleSignedIn} />
+      )}
       <ChatWidget />
     </APIProvider>
   );
