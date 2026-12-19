@@ -93,8 +93,61 @@ type ActiveRoute =
   | 'terms'
   | 'contact';
 
+const ROUTE_PATHS: Record<ActiveRoute, string> = {
+  home: '/',
+  browse: '/browse',
+  curated: '/curated',
+  detail: '/browse',
+  submit: '/submit',
+  dashboard: '/dashboard',
+  saved: '/saved',
+  admin: '/admin',
+  'prayer-times': '/prayer-times',
+  standards: '/standards',
+  about: '/about',
+  blog: '/blog',
+  faq: '/faq',
+  privacy: '/privacy',
+  terms: '/terms',
+  contact: '/contact',
+};
+
+const ROUTE_TITLES: Partial<Record<ActiveRoute, string>> = {
+  about: 'আমাদের সম্পর্কে | Tayyib Vista — entertainment.bd',
+  privacy: 'গোপনীয়তা নীতি | Tayyib Vista — entertainment.bd',
+  terms: 'ব্যবহারের শর্তাবলী | Tayyib Vista — entertainment.bd',
+  contact: 'যোগাযোগ | Tayyib Vista — entertainment.bd',
+};
+
+function routeFromPath(pathname: string): ActiveRoute {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const match = (Object.entries(ROUTE_PATHS) as [ActiveRoute, string][]).find(
+    ([, path]) => path === clean
+  );
+  return match ? match[0] : 'home';
+}
+
 export default function App() {
-  const [route, setRoute] = useState<ActiveRoute>('home');
+  const [route, setRoute] = useState<ActiveRoute>(() =>
+    typeof window !== 'undefined' ? routeFromPath(window.location.pathname) : 'home'
+  );
+
+  // Keep the URL in sync with the in-memory route so direct visits,
+  // refreshes and shared links (e.g. /privacy) open the right view.
+  useEffect(() => {
+    const onPopState = () => setRoute(routeFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (route !== 'detail' && window.location.pathname !== ROUTE_PATHS[route]) {
+      window.history.pushState(null, '', ROUTE_PATHS[route]);
+    }
+    document.title =
+      ROUTE_TITLES[route] ||
+      'Tayyib Vista — হালাল বিনোদন ডিরেক্টরি ও কিউরেশন প্ল্যাটফর্ম';
+  }, [route]);
   const [selectedContentId, setSelectedContentId] = useState<string>(INITIAL_CONTENT_ITEMS[0].id);
 
   // Core Database State
@@ -1430,6 +1483,23 @@ export default function App() {
             <p className="text-xs text-[#C9A227] mt-3 font-medium">
               কন্টেন্ট-স্ট্যান্ডার্ড ভিত্তিক স্বচ্ছ কিউরেশন · কোনো নিজস্ব পাইরেটেড হোস্টিং নয়
             </p>
+            <address className="text-xs text-stone-400 mt-3 leading-relaxed not-italic">
+              Tayyib Vista, 114, Alkaran, GPO, Kotowali, Chittagong, 4000
+              <br />
+              ফোন:{' '}
+              <a href="tel:+8801578367800" className="hover:text-white">
+                +8801578-367800
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://wa.me/8801578367800"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                WhatsApp
+              </a>
+            </address>
           </div>
 
           <div className="lg:col-span-3 space-y-2 text-xs">
@@ -1477,7 +1547,7 @@ export default function App() {
               </li>
               <li>
                 <button type="button" onClick={() => setRoute('about')} className="hover:text-white">
-                  রোডম্যাপ ও ব্লুপ্রিন্ট (/about)
+                  আমাদের সম্পর্কে (/about)
                 </button>
               </li>
               <li>
@@ -1492,7 +1562,12 @@ export default function App() {
               </li>
               <li>
                 <button type="button" onClick={() => setRoute('privacy')} className="hover:text-white">
-                  গোপনীয়তা ও শর্তাবলী (/privacy)
+                  গোপনীয়তা নীতি (/privacy)
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => setRoute('terms')} className="hover:text-white">
+                  ব্যবহারের শর্তাবলী (/terms)
                 </button>
               </li>
               <li>

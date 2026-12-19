@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /saved
+Disallow: /api/
 
 Sitemap: https://entertainment.bd/sitemap.xml
