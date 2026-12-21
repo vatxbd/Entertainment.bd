@@ -169,7 +169,7 @@ function publicAccount(row) {
 
 // Best-effort in-memory login throttle (per warm instance): slows
 // credential stuffing. A shared store is the durable fix.
-const loginAttempts = new Map()();
+const loginAttempts = new Map();
 function loginThrottled(req, email) {
   const key = `${String(req.headers?.['x-forwarded-for'] || 'unknown').split(',')[0].trim()}:${email}`;
   const a = loginAttempts.get(key);
