@@ -14,6 +14,38 @@
     <meta name="twitter:title" content="Tayyib Vista — হালাল বিনোদন ডিরেক্টরি ও কিউরেশন প্ল্যাটফর্ম" />
     <meta name="twitter:description" content="এক জায়গায় যাচাইকৃত, রেটিংসহ হালাল বিনোদনের সবচেয়ে বড় বৈশ্বিক ডিরেক্টরি, কন্টেন্ট মডারেশন ও পারিবারিক কিউরেশন প্ল্যাটফর্ম।" />
     <link rel="canonical" href="https://entertainment.bd/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="article:modified_time" content="2026-12-21" />
+    <script>
+      // Per-route title/description/canonical for the SPA shell (runs before React mounts).
+      (function () {
+        var routes = {
+          "/browse": ["হালাল বিনোদন ব্রাউজ করুন — ক্যাটাগরি, ভাষা ও বয়স অনুযায়ী | Tayyib Vista", "যাচাইকৃত হালাল ইউটিউব চ্যানেল, প্রামাণ্যচিত্র, শিশুতোষ অ্যানিমেশন, পডকাস্ট ও অ্যাপ ক্যাটাগরি, ৯টি ভাষা ও বয়সভিত্তিক গ্রুপ অনুযায়ী ব্রাউজ করুন।"],
+          "/curated": ["কিউরেটেড হালাল কন্টেন্ট সংগ্রহ | Tayyib Vista", "পরিবার, শিশু ও কিশোরদের জন্য হাতে বাছাই করা যাচাইকৃত হালাল বিনোদনের কিউরেটেড সংগ্রহ — রেটিং ও শ্রবণমানের ধরনসহ।"],
+          "/standards": ["৮-দফা শরিয়াহ ও শালীনতা যাচাই মানদণ্ড | Tayyib Vista", "Tayyib Vista-র ৮-দফা যাচাই মানদণ্ড: পর্দা ও শালীন পোশাক, কণ্ঠপ্রধান শ্রবণমান এবং সুদ-জুয়ামুক্ত অর্থনৈতিক বৈধতা; ৬ মাস অন্তর রি-অডিট।"],
+          "/blog": ["হালাল বিনোদন ব্লগ ও গাইড | Tayyib Vista", "পরিবারের জন্য হালাল বিনোদন বাছাই, শিশুতোষ কন্টেন্ট ও শালীন মিডিয়া নিয়ে Tayyib Vista-র ব্লগ ও গাইড।"],
+          "/prayer-times": ["নামাজের সময়সূচি ও কিবলা কম্পাস | Tayyib Vista", "আপনার শহর অনুযায়ী দৈনিক নামাজের সময়সূচি (ফজর, যোহর, আসর, মাগরিব, ইশা) এবং মক্কার কাবা শরীফের কিবলা কোণ নির্ণয় করুন।"],
+          "/about": ["আমাদের সম্পর্কে — Tayyib Vista (entertainment.bd)", "Tayyib Vista হলো entertainment.bd-তে অবস্থিত বৈশ্বিক হালাল বিনোদন ডিরেক্টরি ও কিউরেশন প্ল্যাটফর্ম; পরিচালনায় S M Sihabul Islam, চট্টগ্রাম।"],
+          "/faq": ["সাধারণ জিজ্ঞাসা (FAQ) — হালাল বিনোদন ডিরেক্টরি | Tayyib Vista", "Tayyib Vista কী, কন্টেন্ট কীভাবে যাচাই করা হয়, নাশিদে বাদ্যযন্ত্রের অবস্থান ও নতুন কন্টেন্ট জমা দেওয়ার নিয়ম — সাধারণ জিজ্ঞাসার উত্তর।"],
+          "/submit": ["নতুন হালাল কন্টেন্ট জমা দিন | Tayyib Vista", "ডিরেক্টরিতে নতুন হালাল চ্যানেল, প্রামাণ্যচিত্র, পডকাস্ট বা অ্যাপ জমা দিন; ডুপ্লিকেট চেক ও ৮-দফা মানদণ্ডে যাচাইয়ের পর প্রকাশ করা হয়।"],
+          "/contact": ["যোগাযোগ — Tayyib Vista, চট্টগ্রাম", "Tayyib Vista-র সঙ্গে যোগাযোগ: 114, Alkaran, GPO, Kotowali, Chittagong, 4000; ফোন/WhatsApp +8801578-367800।"],
+          "/privacy": ["গোপনীয়তা নীতি (Privacy Policy) | Tayyib Vista", "entertainment.bd (Tayyib Vista)-এর গোপনীয়তা নীতি: কোন তথ্য সংগ্রহ করা হয়, ফ্রি ফেভারিট অ্যাকাউন্ট ও কুকি ব্যবহারের বিবরণ।"],
+          "/terms": ["ব্যবহারের শর্তাবলি (Terms of Use) | Tayyib Vista", "entertainment.bd (Tayyib Vista) ব্যবহারের শর্তাবলি: ডিরেক্টরি লিংক, কপিরাইট ও কন্টেন্ট রিপোর্ট করার নিয়ম।"]
+        };
+        var path = window.location.pathname.replace(/\/+$/, "") || "/";
+        var r = routes[path];
+        if (!r) return;
+        document.title = r[0];
+        var set = function (sel, attr, val) { var el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+        set('meta[name="description"]', "content", r[1]);
+        set('meta[property="og:title"]', "content", r[0]);
+        set('meta[property="og:description"]', "content", r[1]);
+        set('meta[property="og:url"]', "content", "https://entertainment.bd" + path);
+        set('meta[name="twitter:title"]', "content", r[0]);
+        set('meta[name="twitter:description"]', "content", r[1]);
+        set('link[rel="canonical"]', "href", "https://entertainment.bd" + path);
+      })();
+    </script>
     <meta name="theme-color" content="#0F5132" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
@@ -201,12 +233,41 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="bg-[#FAF9F6] text-[#1C1917] antialiased selection:bg-[#0F5132]/15 selection:text-[#0F5132]">
-    <noscript>
-      <h1>Tayyib Vista — হালাল বিনোদন ডিরেক্টরি ও কিউরেশন প্ল্যাটফর্ম</h1>
-      <p>এক জায়গায় যাচাইকৃত, রেটিংসহ হালাল বিনোদনের সবচেয়ে বড় বৈশ্বিক ডিরেক্টরি, কন্টেন্ট মডারেশন ও পারিবারিক কিউরেশন প্ল্যাটফর্ম।</p>
-      <p>Tayyib Vista, 114, Alkaran, GPO, Kotowali, Chittagong, 4000 — +8801578-367800 — https://entertainment.bd/</p>
-    </noscript>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static fallback: readable by crawlers and no-JS visitors; replaced when the app loads. -->
+      <main style="max-width:860px;margin:0 auto;padding:32px 20px;font-family:'Noto Sans Bengali',system-ui,sans-serif;line-height:1.75;color:#1C1917">
+        <h1>Tayyib Vista — হালাল বিনোদন ডিরেক্টরি ও কিউরেশন প্ল্যাটফর্ম</h1>
+        <p><strong>সংক্ষেপে উত্তর:</strong> Tayyib Vista (entertainment.bd) হলো একটি বৈশ্বিক হালাল বিনোদন ডিরেক্টরি, যেখানে ৮-দফা শরিয়াহ ও শালীনতা মানদণ্ডে যাচাইকৃত ও রেটিংসহ ইউটিউব চ্যানেল, প্রামাণ্যচিত্র, শিশুতোষ অ্যানিমেশন, পডকাস্ট ও অ্যাপ এক জায়গায় পাওয়া যায়। কন্টেন্ট ৯টি ভাষায় ও বয়সভিত্তিক গ্রুপে ফিল্টার করা যায়, ফ্রি অ্যাকাউন্টে পছন্দের কন্টেন্ট ফেভারিট হিসেবে সেভ করা যায়, এবং সাইটে নামাজের সময়সূচি ও কিবলা কম্পাসও আছে।</p>
+        <p><strong>Short answer (English):</strong> Tayyib Vista, at entertainment.bd, is a global halal entertainment directory and curation platform from Bangladesh. It lists verified, rated YouTube channels, documentaries, children's animation, podcasts and apps checked against an 8-point Shariah and modesty standard — visual modesty, vocal-led audio quality, and freedom from interest (riba) and gambling — with free favourite accounts, prayer times and a Qibla compass.</p>
+        <p style="color:#57534E;font-size:0.92rem">সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬ · পরিচালনায়: S M Sihabul Islam, Tayyib Vista, 114, Alkaran, GPO, Kotowali, Chittagong, 4000 · ফোন/WhatsApp: <a href="tel:+8801578367800">+8801578-367800</a></p>
+        <h2>ক্যাটাগরি অনুযায়ী হালাল বিনোদন</h2>
+        <table style="border-collapse:collapse;width:100%">
+          <thead><tr><th style="border:1px solid #D6D3D1;padding:8px;text-align:left">ক্যাটাগরি</th><th style="border:1px solid #D6D3D1;padding:8px;text-align:left">কার জন্য</th></tr></thead>
+          <tbody>
+            <tr><td style="border:1px solid #D6D3D1;padding:8px">ইসলামী বক্তৃতা ও তাফসির</td><td style="border:1px solid #D6D3D1;padding:8px">প্রাপ্তবয়স্ক ও গবেষক</td></tr>
+            <tr><td style="border:1px solid #D6D3D1;padding:8px">হালাল মুভি ও প্রামাণ্যচিত্র</td><td style="border:1px solid #D6D3D1;padding:8px">সপরিবারে</td></tr>
+            <tr><td style="border:1px solid #D6D3D1;padding:8px">শিশুতোষ শিক্ষা ও অ্যানিমেশন</td><td style="border:1px solid #D6D3D1;padding:8px">শিশুতোষ (৩–১০ বছর)</td></tr>
+            <tr><td style="border:1px solid #D6D3D1;padding:8px">পারিবারিক নাটক ও সাহিত্য</td><td style="border:1px solid #D6D3D1;padding:8px">সপরিবারে ও কিশোর (১১–১৭ বছর)</td></tr>
+            <tr><td style="border:1px solid #D6D3D1;padding:8px">সুদমুক্ত অর্থনীতি ও ক্যারিয়ার</td><td style="border:1px solid #D6D3D1;padding:8px">প্রাপ্তবয়স্ক ও গবেষক</td></tr>
+            <tr><td style="border:1px solid #D6D3D1;padding:8px">নিরাপদ গেমিং ও প্রযুক্তি</td><td style="border:1px solid #D6D3D1;padding:8px">কিশোর ও সপরিবারে</td></tr>
+            <tr><td style="border:1px solid #D6D3D1;padding:8px">শালীন ফ্যাশন ও সুস্বাস্থ্য</td><td style="border:1px solid #D6D3D1;padding:8px">সপরিবারে</td></tr>
+          </tbody>
+        </table>
+        <h2>কন্টেন্ট কীভাবে যাচাই করা হয়?</h2>
+        <p>প্রতিটি কন্টেন্ট সুনির্দিষ্ট ৮-দফা মানদণ্ডে যাচাই করা হয় — পর্দা ও শালীন পোশাক, কণ্ঠপ্রধান (vocal-only) শ্রবণমানকে সর্বোচ্চ অগ্রাধিকার, এবং সুদ-জুয়ামুক্ত অর্থনৈতিক বৈধতা। প্রতিটি কার্ডে রেটিং ও অডিওর ধরন লেখা থাকে; থার্ড-পার্টি চ্যানেল বদলে গেলে ধরতে ৬ মাস অন্তর রি-অডিট করা হয়, আর ব্যবহারকারীর রিপোর্টে ২৪–৪৮ ঘণ্টার মধ্যে সাময়িক আনপাবলিশ করে ৭ দিনের মধ্যে চূড়ান্ত সিদ্ধান্ত নেওয়া হয়। Tayyib Vista নিজস্ব সার্ভারে ভিডিও আপলোড করে না — শুধু বৈধ চ্যানেল, ওয়েবসাইট, পডকাস্ট ও অ্যাপের ডিরেক্টরি লিংক ও রেটিং দেয়। বিস্তারিত: <a href="/standards">৮-দফা যাচাই মানদণ্ড</a> ও <a href="/faq">সাধারণ জিজ্ঞাসা</a>।</p>
+        <h2>Tayyib Vista-র পেজসমূহ</h2>
+        <ul>
+          <li><a href="/browse">হালাল বিনোদন ব্রাউজ করুন</a> — ক্যাটাগরি, ৯টি ভাষা (বাংলা, ইংরেজি, আরবি, উর্দু, তুর্কি, ইন্দোনেশীয়, মালয়, ফার্সি, ফরাসি) ও বয়স অনুযায়ী ফিল্টার</li>
+          <li><a href="/curated">কিউরেটেড সংগ্রহ</a> — পরিবার ও শিশুদের জন্য হাতে বাছাই করা কন্টেন্ট</li>
+          <li><a href="/standards">যাচাই মানদণ্ড</a> — ৮-দফা শরিয়াহ ও শালীনতা মানদণ্ড</li>
+          <li><a href="/blog">ব্লগ ও গাইড</a> — হালাল বিনোদন বাছাইয়ের গাইড</li>
+          <li><a href="/prayer-times">নামাজের সময়সূচি ও কিবলা কম্পাস</a> — শহর অনুযায়ী সালাতের সময় ও কিবলা কোণ</li>
+          <li><a href="/faq">সাধারণ জিজ্ঞাসা (FAQ)</a></li>
+          <li><a href="/submit">নতুন কন্টেন্ট জমা দিন</a> — মডারেশন যাচাইয়ের পর প্রকাশ</li>
+          <li><a href="/about">আমাদের সম্পর্কে</a> · <a href="/contact">যোগাযোগ</a> · <a href="/privacy">গোপনীয়তা নীতি</a> · <a href="/terms">ব্যবহারের শর্তাবলি</a></li>
+        </ul>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
     <a href="https://wa.me/8801578367800?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Tayyib%20Vista%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" style="position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:9999;"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
     <script>
