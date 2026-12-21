@@ -166,6 +166,26 @@ function publicAccount(row) {
   };
 }
 
+
+// Best-effort in-memory login throttle (per warm instance): slows
+// credential stuffing. A shared store is the durable fix.
+const loginAttempts = new Map()();
+function loginThrottled(req, email) {
+  const key = `${String(req.headers?.['x-forwarded-for'] || 'unknown').split(',')[0].trim()}:${email}`;
+  const a = loginAttempts.get(key);
+  return Boolean(a && a.resetAt > Date.now() && a.count >= 10);
+}
+function recordLoginFailure(req, email) {
+  const key = `${String(req.headers?.['x-forwarded-for'] || 'unknown').split(',')[0].trim()}:${email}`;
+  const now = Date.now(); const cur = loginAttempts.get(key);
+  if (!cur || cur.resetAt <= now) loginAttempts.set(key, { count: 1, resetAt: now + 15 * 60 * 1000 });
+  else cur.count += 1;
+}
+function clearLoginFailures(req, email) {
+  const key = `${String(req.headers?.['x-forwarded-for'] || 'unknown').split(',')[0].trim()}:${email}`;
+  loginAttempts.delete(key);
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'method_not_allowed' });
   if (!env('DATABASE_URL') || !(env('AUTH_SECRET') || env('JWT_SECRET'))) {
@@ -187,7 +207,7 @@ export default async function handler(req, res) {
       const password = String(body.password || '');
       if (!name) return sendJson(res, 400, { error: 'অনুগ্রহ করে আপনার নাম লিখুন।' });
       if (!email.includes('@')) return sendJson(res, 400, { error: 'সঠিক ইমেইল ঠিকানা লিখুন।' });
-      if (password.length < 6) return sendJson(res, 400, { error: 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।' });
+      if (password.length < 8) return sendJson(res, 400, { error: 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।' });
       const existing = await sql('SELECT id FROM users WHERE email = $1', [email]);
       if (existing.length > 0) {
         return sendJson(res, 409, { error: 'এই ইমেইলে আগেই account আছে। অনুগ্রহ করে লগিন করুন।' });
@@ -207,13 +227,18 @@ export default async function handler(req, res) {
     if (action === 'login') {
       const email = String(body.email || '').trim().toLowerCase();
       const password = String(body.password || '');
+      if (loginThrottled(req, email)) {
+        return sendJson(res, 429, { error: 'অনেকবার চেষ্টা করা হয়েছে, কিছুক্ষণ পরে আবার চেষ্টা করুন।' });
+      }
       const rows = await sql(
         'SELECT id, email, password_hash, name, created_at FROM users WHERE email = $1',
         [email],
       );
       if (rows.length === 0 || !verifyPassword(password, rows[0].password_hash)) {
+        recordLoginFailure(req, email);
         return sendJson(res, 401, { error: 'ইমেইল বা পাসওয়ার্ড ভুল। আবার চেষ্টা করুন।' });
       }
+      clearLoginFailures(req, email);
       const token = signSession(rows[0].id);
       if (token) res.setHeader('Set-Cookie', sessionCookie(token));
       return sendJson(res, 200, { account: publicAccount(rows[0]) });
