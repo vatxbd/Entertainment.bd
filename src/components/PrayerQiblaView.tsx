@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Compass, Clock, MapPin, Navigation } from 'lucide-react';
 import { CITY_PRAYER_SCHEDULES } from '../data/seedData';
 import { calculateQiblaBearing, getNextPrayer } from '../utils/directoryRules';
+import { APIProvider } from '@vis.gl/react-google-maps';
 import { InteractiveQiblaMap } from './InteractiveQiblaMap';
 
 interface PrayerQiblaViewProps {
@@ -246,15 +247,24 @@ export const PrayerQiblaView: React.FC<PrayerQiblaViewProps> = ({
       </div>
 
       {/* Live Interactive Google Map with Qibla Geodesic Line & Places API (New) Search */}
-      <InteractiveQiblaMap
-        centerLat={parsedLat}
-        centerLng={parsedLng}
-        cityNameBn={city.cityEn}
-        onLocationChange={(lat, lng) => {
-          setCustomLat(String(lat));
-          setCustomLng(String(lng));
-        }}
-      />
+      {/* Maps provider lives here (lazy route chunk) so the Google Maps
+          library is not downloaded on the home page. */}
+      <APIProvider
+        apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''}
+        libraries={['places', 'marker', 'maps']}
+        language="bn"
+        region="BD"
+      >
+        <InteractiveQiblaMap
+          centerLat={parsedLat}
+          centerLng={parsedLng}
+          cityNameBn={city.cityEn}
+          onLocationChange={(lat, lng) => {
+            setCustomLat(String(lat));
+            setCustomLng(String(lng));
+          }}
+        />
+      </APIProvider>
     </div>
   );
 };

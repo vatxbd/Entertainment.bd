@@ -3,8 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { APIProvider } from '@vis.gl/react-google-maps';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import {
   Search,
   LayoutGrid,
@@ -58,14 +57,33 @@ import {
   getNextPrayer,
 } from './utils/directoryRules';
 import { ContentCard } from './components/ContentCard';
-import { ContentDetailView } from './components/ContentDetailView';
-import { SubmitContentView } from './components/SubmitContentView';
-import { AdminModerationView } from './components/AdminModerationView';
-import { UserDashboardView } from './components/UserDashboardView';
-import { PrayerQiblaView } from './components/PrayerQiblaView';
-import { StandardsAndInfoView } from './components/StandardsAndInfoView';
-import { ChatWidget } from './components/ChatWidget';
-import { AuthModal } from './components/AuthModal';
+
+// Route-level code splitting: non-home views (and the Google Maps provider
+// inside PrayerQiblaView) load on demand instead of in the home bundle.
+const ContentDetailView = lazy(() =>
+  import('./components/ContentDetailView').then((m) => ({ default: m.ContentDetailView }))
+);
+const SubmitContentView = lazy(() =>
+  import('./components/SubmitContentView').then((m) => ({ default: m.SubmitContentView }))
+);
+const AdminModerationView = lazy(() =>
+  import('./components/AdminModerationView').then((m) => ({ default: m.AdminModerationView }))
+);
+const UserDashboardView = lazy(() =>
+  import('./components/UserDashboardView').then((m) => ({ default: m.UserDashboardView }))
+);
+const PrayerQiblaView = lazy(() =>
+  import('./components/PrayerQiblaView').then((m) => ({ default: m.PrayerQiblaView }))
+);
+const StandardsAndInfoView = lazy(() =>
+  import('./components/StandardsAndInfoView').then((m) => ({ default: m.StandardsAndInfoView }))
+);
+const ChatWidget = lazy(() =>
+  import('./components/ChatWidget').then((m) => ({ default: m.ChatWidget }))
+);
+const AuthModal = lazy(() =>
+  import('./components/AuthModal').then((m) => ({ default: m.AuthModal }))
+);
 import {
   Account,
   fetchMe,
@@ -167,6 +185,19 @@ export default function App() {
   const [accountConfigured, setAccountConfigured] = useState(false);
   const [account, setAccount] = useState<Account | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  // Chat widget mounts after first interaction or a short idle delay so its
+  // chunk stays off the home critical path.
+  const [showChat, setShowChat] = useState(false);
+  useEffect(() => {
+    const show = () => setShowChat(true);
+    const events = ['scroll', 'click', 'touchstart', 'keydown'] as const;
+    events.forEach((e) => window.addEventListener(e, show, { once: true, passive: true }));
+    const timer = window.setTimeout(show, 3000);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, show));
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -508,12 +539,7 @@ export default function App() {
     items.find((i) => i.id === selectedContentId) || INITIAL_CONTENT_ITEMS[0];
 
   return (
-    <APIProvider
-      apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''}
-      libraries={['places', 'marker', 'maps']}
-      language="bn"
-      region="BD"
-    >
+    <>
       <div dir={isRtlLanguage ? 'rtl' : 'ltr'} className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#1C1917]">
         {gmpQuotaExceeded && (
           <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
@@ -654,6 +680,13 @@ export default function App() {
 
       {/* Main Content Viewport */}
       <main className="flex-1 pb-20 md:pb-12">
+        <Suspense
+          fallback={
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 text-center text-stone-500">
+              লোড হচ্ছে…
+            </div>
+          }
+        >
         {route === 'home' && (
           <div>
             {/* Section 3.1 & 6: Hero Section with Dark Green & Gold Gradient + Geometric Pattern Border */}
@@ -1470,6 +1503,7 @@ export default function App() {
             onNavigate={(target) => setRoute(target)}
           />
         )}
+        </Suspense>
       </main>
 
       {/* Quiet Editorial Footer with Prayer Widget & Complete Sitemap Links */}
@@ -1664,9 +1698,15 @@ export default function App() {
       </nav>
       </div>
       {authModalOpen && (
-        <AuthModal onClose={() => setAuthModalOpen(false)} onSignedIn={handleSignedIn} />
+        <Suspense fallback={null}>
+          <AuthModal onClose={() => setAuthModalOpen(false)} onSignedIn={handleSignedIn} />
+        </Suspense>
       )}
-      <ChatWidget />
-    </APIProvider>
+      {showChat && (
+        <Suspense fallback={null}>
+          <ChatWidget />
+        </Suspense>
+      )}
+    </>
   );
 }
