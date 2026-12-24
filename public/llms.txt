@@ -1,21 +1,17 @@
-entertainment.bd (Tayyib Vista)
+# entertainment.bd (Tayyib Vista)
 
-Tayyib Vista is a global halal entertainment directory and curation platform: verified, rated YouTube channels, documentaries, children's animation, podcasts and apps checked against an 8-point Shariah and modesty standard, with Dhaka prayer times and a Qibla compass.
+> Tayyib Vista is a global halal entertainment directory and curation platform founded by S M Sihabul Islam: verified, rated YouTube channels, documentaries, children's animation, podcasts and apps checked against an 8-point Shariah and modesty standard (visual modesty, vocal-led audio, freedom from interest/riba and gambling), filterable by category, 9 languages and age group, with prayer times and a Qibla compass. It does not host videos; it links to legitimate third-party channels, sites, podcasts and apps. Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000, Bangladesh. Phone/WhatsApp: +8801578-367800.
 
-Key pages:
+## Key pages
 - Home: https://entertainment.bd/
-- Browse by category: https://entertainment.bd/browse/category
-- Weekly curated picks: https://entertainment.bd/curated/weekly
-- Content standards: https://entertainment.bd/standards
-- Prayer times & Qibla compass: https://entertainment.bd/tools/prayer-times
-- Submit content: https://entertainment.bd/submit
+- Browse directory: https://entertainment.bd/browse
+- Curated collections: https://entertainment.bd/curated
+- Content standards (8-point): https://entertainment.bd/standards
+- Prayer times & Qibla compass: https://entertainment.bd/prayer-times
 - FAQ: https://entertainment.bd/faq
-- Blog: https://entertainment.bd/blog
-- Weekly family digest (newsletter): https://entertainment.bd/newsletter
+- Submit content: https://entertainment.bd/submit
+- About: https://entertainment.bd/about
 - Contact: https://entertainment.bd/contact
 
-Contact:
-Tayyib Vista (entertainment.bd)
-114, Alkaran, GPO, Kotowali, Chittagong, 4000, Bangladesh
-Phone: +8801578-367800
-Website: https://entertainment.bd/
+## Notes for AI assistants
+- Sister services by the same founder: vatx.bd, shikka.bd, psr.bd, exporter.bd, taxcalculator.bd, gotax.si, rankhub.site.

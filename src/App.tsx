@@ -1512,7 +1512,7 @@ export default function App() {
           <div className="lg:col-span-4">
             <span className="text-2xl font-bold text-white font-editorial">entertainment.bd</span>
             <p className="text-xs text-stone-400 mt-2 leading-relaxed max-w-sm">
-              এক জায়গায়, যাচাইকৃত ও রেটিংসহ হালাল বিনোদনের সবচেয়ে বড় বৈশ্বিক ডিরেক্টরি। দৃশ্যগত শালীনতা, কণ্ঠপ্রধান সংগীত এবং সুদ-জুয়ামুক্ত অর্থনৈতিক বৈধতার মানদণ্ডে পরিচালিত।
+              এক জায়গায়, যাচাইকৃত ও রেটিংসহ হালাল বিনোদনের বৈশ্বিক ডিরেক্টরি। দৃশ্যগত শালীনতা, কণ্ঠপ্রধান সংগীত এবং সুদ-জুয়ামুক্ত অর্থনৈতিক বৈধতার মানদণ্ডে পরিচালিত।
             </p>
             <p className="text-xs text-[#C9A227] mt-3 font-medium">
               কন্টেন্ট-স্ট্যান্ডার্ড ভিত্তিক স্বচ্ছ কিউরেশন · কোনো নিজস্ব পাইরেটেড হোস্টিং নয়
@@ -1634,6 +1634,18 @@ export default function App() {
           </div>
         </div>
 
+        <nav aria-label="আমাদের অন্যান্য সেবা" className="max-w-7xl mx-auto pt-6 text-xs text-stone-400">
+          <h3 className="font-bold text-white uppercase tracking-wider mb-3">আমাদের অন্যান্য সেবা</h3>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <li><a href="https://vatx.bd/" className="hover:text-white">vatx.bd</a></li>
+            <li><a href="https://shikka.bd/" className="hover:text-white">shikka.bd</a></li>
+            <li><a href="https://psr.bd/" className="hover:text-white">psr.bd</a></li>
+            <li><a href="https://exporter.bd/" className="hover:text-white">exporter.bd</a></li>
+            <li><a href="https://taxcalculator.bd/" className="hover:text-white">taxcalculator.bd</a></li>
+            <li><a href="https://gotax.si/" className="hover:text-white">gotax.si</a></li>
+            <li><a href="https://rankhub.site/" className="hover:text-white">rankhub.site</a></li>
+          </ul>
+        </nav>
         <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
           <span>© ২০২৬ entertainment.bd (Tayyib Vista Global Halal Curation). সর্বস্বত্ব সংরক্ষিত।</span>
           <span>শরিয়াহ-সঙ্গতিপূর্ণ সুদ ও জুয়ামুক্ত প্ল্যাটফর্ম আর্কিটেকচার</span>
