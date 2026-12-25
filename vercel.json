@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/halal-guide",
+      "destination": "/halal-guide.html"
+    },
+    {
+      "source": "/halal-guide/",
+      "destination": "/halal-guide.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/index.html"
     },

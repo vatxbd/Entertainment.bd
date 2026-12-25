@@ -4,6 +4,7 @@
 
 ## Key pages
 - Home: https://entertainment.bd/
+- Halal entertainment guide (hub): https://entertainment.bd/halal-guide — map of the directory: browse, curated collections, 8-point standards, blog, prayer times/Qibla, FAQ and submit pages, by category, language and age group.
 - Browse directory: https://entertainment.bd/browse
 - Curated collections: https://entertainment.bd/curated
 - Content standards (8-point): https://entertainment.bd/standards
