@@ -1,6 +1,46 @@
 {
   "rewrites": [
     {
+      "source": "/prayer-times-guide/",
+      "destination": "/prayer-times-guide.html"
+    },
+    {
+      "source": "/prayer-times-guide",
+      "destination": "/prayer-times-guide.html"
+    },
+    {
+      "source": "/halal-restaurant-bangladesh/",
+      "destination": "/halal-restaurant-bangladesh.html"
+    },
+    {
+      "source": "/halal-restaurant-bangladesh",
+      "destination": "/halal-restaurant-bangladesh.html"
+    },
+    {
+      "source": "/halal-movie-checklist/",
+      "destination": "/halal-movie-checklist.html"
+    },
+    {
+      "source": "/halal-movie-checklist",
+      "destination": "/halal-movie-checklist.html"
+    },
+    {
+      "source": "/family-halal-entertainment/",
+      "destination": "/family-halal-entertainment.html"
+    },
+    {
+      "source": "/family-halal-entertainment",
+      "destination": "/family-halal-entertainment.html"
+    },
+    {
+      "source": "/halal-entertainment-ki/",
+      "destination": "/halal-entertainment-ki.html"
+    },
+    {
+      "source": "/halal-entertainment-ki",
+      "destination": "/halal-entertainment-ki.html"
+    },
+    {
       "source": "/halal-guide",
       "destination": "/halal-guide.html"
     },
